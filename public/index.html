@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeAlpha Event Registration System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">CA</span>
+      <div>
+        <h1>EventHub</h1>
+        <p class="subtitle">CodeAlpha Event Registration System</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="events">Events</button>
+      <button class="tab-btn" data-tab="my-registrations" id="myRegTab">My Registrations</button>
+      <button class="tab-btn hidden" data-tab="admin" id="adminTab">Organizer Panel</button>
+    </nav>
+
+    <div class="auth-area" id="authArea"></div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <!-- EVENTS TAB -->
+    <section id="eventsView" class="view">
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="Search events by title, topic, or location..." />
+        <select id="categoryFilter">
+          <option value="All">All Categories</option>
+          <option value="Workshop">Workshop</option>
+          <option value="Seminar">Seminar</option>
+          <option value="Hackathon">Hackathon</option>
+          <option value="Meetup">Meetup</option>
+          <option value="Conference">Conference</option>
+          <option value="Other">Other</option>
+        </select>
+        <button id="filterBtn" class="btn btn-primary">Filter</button>
+      </div>
+
+      <div id="eventsGrid" class="grid"></div>
+    </section>
+
+    <!-- MY REGISTRATIONS TAB -->
+    <section id="myRegistrationsView" class="view hidden">
+      <div class="section-header">
+        <h2>My Registrations</h2>
+        <p>View or cancel your registered events.</p>
+      </div>
+      <div id="myRegistrationsList" class="list"></div>
+    </section>
+
+    <!-- ORGANIZER / ADMIN PANEL -->
+    <section id="adminView" class="view hidden">
+      <div class="section-header">
+        <h2>Organizer Panel</h2>
+        <p>Create new events, manage existing events, and view attendee lists.</p>
+      </div>
+
+      <div class="admin-layout">
+        <form id="createEventForm" class="card form-card">
+          <h3>Create New Event</h3>
+          <label>Title
+            <input type="text" name="title" required maxlength="120" placeholder="e.g., Express.js Workshop" />
+          </label>
+          <label>Description
+            <textarea name="description" rows="3" required maxlength="1000" placeholder="Describe what attendees will learn..."></textarea>
+          </label>
+          <div class="row-2">
+            <label>Date &amp; Time
+              <input type="datetime-local" name="date" required />
+            </label>
+            <label>Capacity
+              <input type="number" name="capacity" min="1" value="30" required />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>Location
+              <input type="text" name="location" required placeholder="Online or Venue" />
+            </label>
+            <label>Category
+              <select name="category">
+                <option value="Workshop">Workshop</option>
+                <option value="Seminar">Seminar</option>
+                <option value="Hackathon">Hackathon</option>
+                <option value="Meetup">Meetup</option>
+                <option value="Conference">Conference</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">Create Event</button>
+        </form>
+
+        <div class="card">
+          <h3>Manage Events</h3>
+          <div id="adminEventsList" class="list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" id="closeAuthModal">&times;</button>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-auth-mode="login">Login</button>
+        <button class="modal-tab" data-auth-mode="register">Register</button>
+      </div>
+
+      <form id="authForm">
+        <label id="nameField" class="hidden">Full Name
+          <input type="text" name="name" placeholder="Your full name" />
+        </label>
+        <label>Email
+          <input type="email" name="email" required placeholder="you@example.com" />
+        </label>
+        <label>Password
+          <input type="password" name="password" required minlength="6" placeholder="Min 6 characters" />
+        </label>
+        <button type="submit" class="btn btn-primary full-width" id="authSubmitBtn">Login</button>
+      </form>
+
+      <div class="demo-box">
+        <p><strong>Seeded demo accounts</strong> (run <code>npm run seed</code>):</p>
+        <p>Organizer: <code>admin@codealpha.tech</code> / <code>Password123!</code></p>
+        <p>Student: <code>student@codealpha.tech</code> / <code>Password123!</code></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ATTENDEES MODAL (ADMIN) -->
+  <div id="attendeesModal" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <button class="modal-close" id="closeAttendeesModal">&times;</button>
+      <h3 id="attendeesTitle">Event Attendees</h3>
+      <div id="attendeesBody"></div>
+    </div>
+  </div>
+
+  <!-- REGISTER NOTE MODAL -->
+  <div id="registerModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" id="closeRegisterModal">&times;</button>
+      <h3 id="registerEventTitle">Register for Event</h3>
+      <form id="registerEventForm">
+        <input type="hidden" id="registerEventId" />
+        <label>Optional Notes (questions, dietary preference, etc.)
+          <textarea id="registerNotes" rows="3" maxlength="300" placeholder="Optional note for the organizer..."></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary full-width">Confirm Registration</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
